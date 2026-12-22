@@ -1,4 +1,33 @@
-# .clang-format — Google C++ Style
----
 Language: Cpp
-BasedOnStyle: Google
+BasedOnStyle: Microsoft
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+# Line length
+ColumnLimit: 120
+
+# Braces
+BreakBeforeBraces: Allman
+
+# Spaces
+SpaceBeforeParens: ControlStatements
+SpacesInParentheses: false
+SpaceInEmptyParentheses: false
+SpaceBeforeAssignmentOperators: true
+
+# Line breaks
+BinPackArguments: false
+BinPackParameters: false
+ContinuationIndentWidth: 4
+
+# Empty lines
+MaxEmptyLinesToKeep: 2
+SeparateDefinitionBlocks: Always
+
+# Short constructs
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
