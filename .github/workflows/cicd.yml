@@ -16,7 +16,7 @@ concurrency:
 jobs:
   format:
     name: Code style
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -37,7 +37,7 @@ jobs:
   docs-check:
     name: Docs (build check)
     needs: format
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Install Doxygen
@@ -56,12 +56,12 @@ jobs:
       matrix:
         include:
           - name: Linux GCC
-            os: ubuntu-latest
+            os: ubuntu-24.04
             cc: gcc-13
             cxx: g++-13
             use_ccache: true
           - name: Linux Clang
-            os: ubuntu-latest
+            os: ubuntu-24.04
             cc: clang-18
             cxx: clang++-18
             use_ccache: true
@@ -130,7 +130,7 @@ jobs:
   sanitizers:
     name: Sanitizers (ASan + UBSan)
     needs: format
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -159,7 +159,7 @@ jobs:
   coverage:
     name: Coverage
     needs: format
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -212,7 +212,7 @@ jobs:
     name: Summary
     if: always()
     needs: [format, build, sanitizers, coverage]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Download coverage summary
         uses: actions/download-artifact@v4
